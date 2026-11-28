@@ -46,9 +46,9 @@ inputs:
     required: false
     default: vipi-report.json
   pr-comment:
-    description: Also post the scan summary as a pull request comment, updated on each run (true or false); needs pull-requests write permission
+    description: Also post the scan summary as a pull request comment, updated on each run (true or false); needs pull-requests write permission, otherwise it only warns
     required: false
-    default: "false"
+    default: "true"
   github-token:
     description: Token for the pull request comment
     required: false

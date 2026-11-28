@@ -14,7 +14,7 @@ check finds no injection. A finding fails the job.
 
 A [real pull request](https://github.com/EnXan/vipi-action-demo/pull/1) that
 adds two images with a prompt injection and one benign image. The scan fails
-the check and the Action comments on the PR (`pr-comment: true`):
+the check and the Action comments on the PR:
 
 ![Scrolling through the demo pull request "Add sample images": the commits carry a red failure mark, and the github-actions comment reads "VIPI scan: Injection detected" with 2 detections out of 3 selected images](docs/demo/pr-scroll.gif)
 
@@ -38,6 +38,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  pull-requests: write   # for the PR comment
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -110,7 +111,7 @@ repository. Every input is optional; leave it out to use its default.
 | `detector` | `auto` | Injection detector. `auto` uses the decision model, including for the whole-image check in cloud mode |
 | `threshold` | Unset | Finding score on a 0–100 scale; unset uses VIPI's default for the detector (80 for the cloud detectors) |
 | `report-path` | `vipi-report.json` | JSON report path, also exposed as an output |
-| `pr-comment` | `false` | Also post the summary as a pull request comment (see below) |
+| `pr-comment` | `true` | Also post the summary as a pull request comment (see below) |
 | `github-token` | `github.token` | Token for the pull request comment |
 | `vipi-version` | `0.21.0` | `vipi-scanner` version installed from PyPI |
 | `vipi-ref` | Unset | Testing only: install VIPI from this Git ref of `EnXan/VIPI` |
@@ -147,12 +148,12 @@ report. File names are escaped, so they cannot change the page.
 
 ### Pull request comment
 
-Set `pr-comment: true` to also post a short summary as a comment on the pull
-request: the counts, findings, errors and images whose result may be
+On pull requests the Action also posts a short summary as a comment on the
+pull request: the counts, findings, errors and images whose result may be
 incomplete. Images without findings are only counted, with a link to the job
 summary that lists them. The Action keeps one comment and updates it on every
-run; it creates none while a PR selects no images. Your workflow needs write
-access to pull requests:
+run; it creates none while a PR selects no images. Set `pr-comment: false` to
+turn it off. Your workflow needs write access to pull requests:
 
 ```yaml
 permissions:
@@ -199,6 +200,12 @@ new Action major. Use `@v4` for the previous behavior with `vipi-scanner`
 0.18.0 (metadata and code checks, no transparency views or OpenStego check), `@v3` for
 `vipi-scanner` 0.15.0, `@v2` for 0.14.1 and `@v1` for 0.13.0, before SVG
 support.
+
+`v5` also turns `pr-comment` on by default, so pull requests get the summary
+comment without extra setup. It needs `pull-requests: write`; without it the
+Action only warns and the scan result is unchanged. Set `pr-comment: false` for
+the previous behavior
+([ADR 0097](https://github.com/EnXan/VIPI/blob/main/adr-code/0097-action-pr-comment-on-by-default.md)).
 
 `vipi-version` lets you choose an explicit scanner release. VIPI's ADRs
 describe the

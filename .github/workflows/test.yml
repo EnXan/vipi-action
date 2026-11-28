@@ -166,12 +166,12 @@ jobs:
       - name: Create fixture repository
         run: vipi-action/tests/fixture.sh branch-rules
 
+      # The first run relies on the default (pr-comment: true).
       - name: Run action
         continue-on-error: true
         uses: ./vipi-action
         with:
           base-ref: main
-          pr-comment: true
         env:
           GOOGLE_CLOUD_API_KEY: ""
           OPENAI_API_KEY: ""
