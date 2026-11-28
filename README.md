@@ -201,10 +201,10 @@ new Action major. Use `@v4` for the previous behavior with `vipi-scanner`
 `vipi-scanner` 0.15.0, `@v2` for 0.14.1 and `@v1` for 0.13.0, before SVG
 support.
 
-Since `v5.1.0`, `pr-comment` defaults to `true`, so pull requests get the
-summary comment without extra setup. It needs `pull-requests: write`; without
-it the Action only warns and the scan result is unchanged. Set
-`pr-comment: false` for the previous behavior
+`v5` also turns `pr-comment` on by default, so pull requests get the summary
+comment without extra setup. It needs `pull-requests: write`; without it the
+Action only warns and the scan result is unchanged. Set `pr-comment: false` for
+the previous behavior
 ([ADR 0097](https://github.com/EnXan/VIPI/blob/main/adr-code/0097-action-pr-comment-on-by-default.md)).
 
 `vipi-version` lets you choose an explicit scanner release. VIPI's ADRs
